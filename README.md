@@ -1,32 +1,67 @@
 # Pencil Racer
 
+[![CI](https://github.com/JinyanShao/pencil-racer/actions/workflows/ci.yml/badge.svg)](https://github.com/JinyanShao/pencil-racer/actions/workflows/ci.yml)
+[![Godot 4.6](https://img.shields.io/badge/Godot-4.6-478cbf?logo=godotengine&logoColor=white)](https://godotengine.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/JinyanShao/pencil-racer)](https://github.com/JinyanShao/pencil-racer/releases)
+
 A 3D arcade racing prototype made with Godot 4.6, styled as a notebook page
 drawn with blue pencil.
 
-## Current features
+## Current Features
 
-- Third-person arcade driving
-- Notebook and blue-pencil sketch visual style
-- Closed-loop playable track
-- Shared player and autonomous-driver vehicle physics
+- Third-person arcade driving with Jolt Physics 3D
+- Notebook and blue-pencil sketch visual style (`Forward Plus`, 1280×720 default viewport)
+- Closed-loop playable track (`res://scenes/pencil_racer.tscn`)
+- Shared player (`PlayerDriver`) and autonomous-driver (`AIDriver`) vehicle physics
 - A single autonomous driver capable of completing the loop
 - Minimal HUD and track visualization
 
 ## Requirements
 
-- Godot 4.6 stable
+- **Engine**: Godot 4.6 stable (`Forward Plus` renderer, `Jolt Physics` 3D engine)
+- **OS**: macOS, Linux, or Windows desktop
+- **Optional CLI tools**: `make` and `python3` for project validation and headless checks
 
-## Run
+## Quick Start
 
-Open `project.godot` in Godot 4.6 and run the default scene.
+Clone the repository and launch the project directly with Godot 4.6 (or open `project.godot` from the Godot Project Manager):
 
-## Controls
+```bash
+git clone https://github.com/JinyanShao/pencil-racer.git
+cd pencil-racer
+godot --path .
+```
 
-| Key | Action |
+You can also use the included [Makefile](Makefile) targets for common workflows:
+
+```bash
+make run       # Launch the project in Godot
+make check     # Run headless resource import and startup check
+make validate  # Verify project.godot and all res:// asset references
+```
+
+## Usage
+
+1. Run the default scene (`scenes/pencil_racer.tscn`) from the Godot editor or via `godot --path .`.
+2. Drive the vehicle around the closed-loop notebook track using keyboard or gamepad controls.
+3. Observe the HUD and track centerline visualization, or inspect `scripts/ai_driver.gd` and `scripts/player_driver.gd` to compare autonomous vs. manual steering inputs.
+
+### Controls
+
+| Input | Action |
 | --- | --- |
-| W | Accelerate |
-| S | Brake / reverse |
-| A / D | Steer |
+| `W` / `Up Arrow` / Right Trigger | Accelerate |
+| `S` / `Down Arrow` / Left Trigger | Brake / Reverse |
+| `A` / `D` / `Left` / `Right Arrow` / Left Stick | Steer |
+
+### Project Structure
+
+- `scenes/` — Main track (`pencil_racer.tscn`) and vehicle (`vehicle.tscn`) scenes
+- `scripts/` — Vehicle physics, player & AI drivers, camera follow, HUD, and track centerline
+- `models/`, `sprites/`, `audio/` — 3D meshes, 2D sprites, and sound effects
+- `docs/images/` — Gameplay and AI demonstration screenshots
+- `.github/workflows/ci.yml` — Automated asset validation and Godot 4.6 headless check
 
 ## Screenshots
 
@@ -34,11 +69,11 @@ Open `project.godot` in Godot 4.6 and run the default scene.
 
 ![Autonomous driving demonstration](docs/images/ai-demo.png)
 
-## Project status
+## Project Status
 
 Work in progress. Pencil Racer is currently a prototype, not a complete racing
 game: race management, opponent fields, rankings, and multiplayer are not yet
-implemented.
+implemented. See [CHANGELOG.md](CHANGELOG.md) for recent updates.
 
 ## Credits
 

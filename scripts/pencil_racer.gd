@@ -209,5 +209,6 @@ func build_hud() -> void:
 	var hud = Control.new()
 	hud.script = HudScript
 	hud.track_points = loop_points
+	hud.vehicle = vehicle
 	layer.add_child(hud)
 	add_child(layer)

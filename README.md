@@ -10,12 +10,11 @@ drawn with blue pencil.
 
 ## Current Features
 
-- Third-person arcade driving with Jolt Physics 3D
+- Third-person arcade driving with Jolt Physics 3D (`PlayerDriver` in `scenes/vehicle.tscn`)
 - Notebook and blue-pencil sketch visual style (`Forward Plus`, 1280×720 default viewport)
 - Closed-loop playable track (`res://scenes/pencil_racer.tscn`)
-- Shared player (`PlayerDriver`) and autonomous-driver (`AIDriver`) vehicle physics
-- A single autonomous driver capable of completing the loop
-- Minimal HUD and track visualization
+- Minimal runtime HUD displaying live vehicle speed (`KM/H`) and track minimap marker
+- Standalone `AIDriver` script (`scripts/ai_driver.gd`) sharing the `Vehicle` control interface (not wired into the default `scenes/pencil_racer.tscn` scene)
 
 ## Requirements
 
@@ -65,9 +64,15 @@ make validate  # Verify project.godot and all res:// asset references
 
 ## Screenshots
 
-![Player gameplay](docs/images/gameplay.png)
+Early visual snapshot from the baseline prototype (taken before the placeholder
+`LAP`/`POS` and button glyphs were removed from the HUD):
 
-![Autonomous driving demonstration](docs/images/ai-demo.png)
+![Early baseline visual snapshot](docs/images/gameplay.png)
+
+Static track topology diagram plotting the ordered centerline, track
+boundaries, and a partial test path segment (not a live in-game screenshot):
+
+![Static track topology diagram](docs/images/ai-demo.png)
 
 ## Project Status
 
